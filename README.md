@@ -1,6 +1,4 @@
-Yes — based on your actual files, use this **reliable README.md**:
 
-````markdown
 # Babu Rao AI Detector
 
 A privacy-focused AI spam, phishing, and scam message checker for emails, SMS, and chat messages. Users can paste text, upload message files, or use voice input to get a spam probability score, threat level, suspicious signals, and safety suggestions.
