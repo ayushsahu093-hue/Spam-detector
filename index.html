@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Babu Rao AI Detector is a privacy-focused AI spam detector, phishing message checker, scam detection tool, and SMS scam analyzer with file upload and PDF reports.">
+  <meta name="keywords" content="AI spam detector, phishing message checker, scam detection tool, SMS scam analyzer, email spam checker">
+  <meta name="theme-color" content="#8ee000">
+  <meta property="og:title" content="Babu Rao AI Detector - AI Spam & Phishing Checker">
+  <meta property="og:description" content="Analyze suspicious messages, emails, and SMS scams with clear risk scoring, explanations, and safety suggestions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://127.0.0.1:5000/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Babu Rao AI Detector">
+  <meta name="twitter:description" content="A privacy-focused AI spam and phishing message checker.">
+  <title>Babu Rao AI Detector | AI Spam & Phishing Message Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#detector" aria-label="Babu Rao AI home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>
+          <strong>Babu Rao AI</strong>
+          <small>Spam Detector</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#detector">Detector</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#history">History</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="theme-toggle" href="#privacy">Privacy</a>
+    </header>
+
+    <main>
+      <section class="hero" id="detector">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">AI message safety check</p>
+          <h1>Check if a message is spam or safe.</h1>
+          <p class="lede">Paste a message, use voice input, or upload a text file. Babu Rao AI gives a clear risk score, reason, and next steps.</p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#scanner">Start scan</a>
+            <a class="ghost-link" href="#privacy">Privacy promise</a>
+          </div>
+          <div class="trust-strip" aria-label="Trust signals">
+            <span>Local-first analysis</span>
+            <span>No login required</span>
+            <span>Privacy focused</span>
+            <span>Free to use</span>
+          </div>
+        </div>
+        <aside class="radar-panel reveal" aria-label="Current risk score">
+          <div class="radar" id="radar">
+            <span class="radar-sweep"></span>
+            <span class="radar-ping ping-a"></span>
+            <span class="radar-ping ping-b"></span>
+            <span class="radar-ping ping-c"></span>
+            <strong id="radarScore">0%</strong>
+          </div>
+          <div class="radar-meta">
+            <span>Current score</span>
+            <strong id="radarState">Standing by</strong>
+          </div>
+        </aside>
+      </section>
+
+      <section class="dashboard" id="scanner" aria-label="Spam detection dashboard">
+        <section class="panel compose-panel reveal" aria-labelledby="composeTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Message input</p>
+              <h2 id="composeTitle">Message scanner</h2>
+            </div>
+            <span class="status-pill" id="liveStatus">Idle</span>
+          </div>
+
+          <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-describedby="fileStatus">
+            <input id="fileInput" type="file" accept=".txt,.eml,.csv,.json,.html,.htm,text/plain,message/rfc822,text/csv,application/json,text/html" aria-label="Upload message file">
+            <span class="drop-icon" aria-hidden="true">IN</span>
+            <span><strong>Drop a message file here</strong> or click to upload</span>
+            <small>Supports TXT, EML, CSV, JSON, and HTML text files up to 80 KB.</small>
+          </div>
+          <p class="file-status" id="fileStatus" aria-live="polite">No file loaded.</p>
+          <p class="warning-note">Do not upload highly sensitive personal, banking, password, or OTP documents.</p>
+
+          <div class="input-wrap">
+            <textarea id="messageInput" rows="11" spellcheck="true" placeholder="Paste a message, email, or SMS here..." aria-describedby="inputHelp"></textarea>
+            <div class="input-glow" aria-hidden="true"></div>
+          </div>
+          <p class="help" id="inputHelp">Analysis updates as you type. Voice input uses your browser's speech recognition when available.</p>
+
+          <div class="controls">
+            <button class="btn primary" id="scanButton" type="button">Analyze now</button>
+            <button class="btn secondary" id="voiceButton" type="button" aria-pressed="false">Voice input</button>
+            <button class="btn subtle" id="clearButton" type="button">Clear</button>
+          </div>
+        </section>
+
+        <section class="panel analysis-panel reveal" aria-labelledby="analysisTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Result</p>
+              <h2 id="analysisTitle">Spam probability</h2>
+            </div>
+            <span class="status-pill" id="modelStatus">Local AI</span>
+          </div>
+
+          <div class="meter-wrap" aria-label="Spam probability">
+            <svg class="meter" viewBox="0 0 120 120" role="img" aria-labelledby="meterTitle meterDesc">
+              <title id="meterTitle">AI confidence meter</title>
+              <desc id="meterDesc">Circular chart showing spam probability.</desc>
+              <circle class="meter-track" cx="60" cy="60" r="50"></circle>
+              <circle class="meter-value" id="meterValue" cx="60" cy="60" r="50"></circle>
+            </svg>
+            <div class="meter-copy">
+              <span id="probabilityValue">0%</span>
+              <strong id="classification">Awaiting input</strong>
+            </div>
+          </div>
+
+          <div class="threat" id="threatLevel" data-level="low">
+            <span>Threat level</span>
+            <strong>Low</strong>
+          </div>
+
+          <div class="risk-details">
+            <div>
+              <h3>Why it may be risky</h3>
+              <ul id="riskDriverList">
+                <li>No risk drivers yet.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Suspicious phrases</h3>
+              <div class="phrase-list" id="phraseList" aria-live="polite">
+                <span>No phrases detected.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="loader" id="analysisLoader" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="suggestions" aria-live="polite">
+            <h3>Smart suggestions</h3>
+            <ul id="suggestionList">
+              <li>Paste a complete message to begin analysis.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="panel terminal-panel reveal" aria-labelledby="terminalTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Activity</p>
+              <h2 id="terminalTitle">Scan updates</h2>
+            </div>
+            <button class="icon-button" id="copyLogsButton" type="button" aria-label="Copy terminal logs">CP</button>
+          </div>
+          <ol class="terminal" id="terminalLog" aria-live="polite"></ol>
+        </section>
+      </section>
+
+      <section class="history-section" id="history" aria-labelledby="historyTitle">
+        <div class="section-heading reveal">
+          <div>
+          <p class="eyebrow">Saved locally</p>
+            <h2 id="historyTitle">Scan history</h2>
+          </div>
+          <button class="btn subtle" id="clearHistoryButton" type="button">Clear history</button>
+        </div>
+        <div class="history-grid" id="historyGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="report-section reveal" id="report" aria-labelledby="reportTitle">
+        <div>
+          <p class="eyebrow">Evidence export</p>
+          <h2 id="reportTitle">Generate PDF-ready report</h2>
+          <p>Export the latest scan with confidence score, risk drivers, recommendations, and timestamp.</p>
+        </div>
+        <button class="btn primary" id="exportButton" type="button">Export report</button>
+      </section>
+
+      <section class="content-section reveal" id="how-it-works" aria-labelledby="howTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Transparent process</p>
+            <h2 id="howTitle">How it works</h2>
+          </div>
+        </div>
+        <div class="step-grid">
+          <article><strong>1</strong><h3>Enter or upload</h3><p>Paste a message, speak it, or upload a supported text/email file.</p></article>
+          <article><strong>2</strong><h3>Pattern analysis</h3><p>The detector checks for phishing, scam, urgency, credential, link, and payment signals.</p></article>
+          <article><strong>3</strong><h3>Risk score</h3><p>A probability score and risk level are calculated from AI and calibrated safety rules.</p></article>
+          <article><strong>4</strong><h3>Clear guidance</h3><p>You get reasons, suspicious phrases, and practical actions to stay safer.</p></article>
+        </div>
+      </section>
+
+      <section class="content-section reveal" id="privacy" aria-labelledby="privacyTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Trust & privacy</p>
+            <h2 id="privacyTitle">Privacy policy</h2>
+          </div>
+        </div>
+        <div class="info-grid">
+          <article>
+            <h3>What is stored?</h3>
+            <p>Scan history is saved only in your browser local storage. Sensitive-looking tokens such as OTPs, passwords, and card-like numbers are redacted from saved excerpts.</p>
+          </article>
+          <article>
+            <h3>Are files uploaded?</h3>
+            <p>Files are read as text in your browser, then analyzed through this app. Do not upload highly sensitive personal or financial documents.</p>
+          </article>
+          <article>
+            <h3>Tracking and selling</h3>
+            <p>This app does not include ad tracking, user accounts, or data selling features.</p>
+          </article>
+          <article>
+            <h3>API safety</h3>
+            <p>API keys stay on the Python backend. They are never exposed in frontend HTML, CSS, or JavaScript.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section disclaimer reveal" aria-labelledby="disclaimerTitle">
+        <p class="eyebrow">Accuracy disclaimer</p>
+        <h2 id="disclaimerTitle">AI detection is a safety aid, not a guarantee.</h2>
+        <p>False positives and false negatives are possible. Independently verify suspicious financial, password, payment, or OTP requests using a trusted channel before taking action.</p>
+      </section>
+
+      <section class="content-section reveal" id="about" aria-labelledby="aboutTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">About</p>
+            <h2 id="aboutTitle">Built for scam awareness</h2>
+          </div>
+        </div>
+        <p class="wide-copy">Babu Rao AI Detector is a practical online safety project focused on helping people recognize spam, phishing, and scam patterns before they respond. The mission is simple: make suspicious messages easier to understand and safer to handle.</p>
+      </section>
+
+      <section class="content-section reveal" id="faq" aria-labelledby="faqTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Questions</p>
+            <h2 id="faqTitle">FAQ</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>What is Babu Rao AI Detector?</summary>
+            <p>It is an AI-assisted spam, phishing, and scam message checker for emails, SMS messages, and pasted text.</p>
+          </details>
+          <details>
+            <summary>Does this site store my messages?</summary>
+            <p>It stores only redacted scan excerpts in your browser local storage for history. There is no user account or advertising tracker.</p>
+          </details>
+          <details>
+            <summary>How accurate is the detection?</summary>
+            <p>It is designed to help identify risk, but it is not perfect. False positives and false negatives can happen.</p>
+          </details>
+          <details>
+            <summary>What scams can it detect?</summary>
+            <p>It checks for phishing links, OTP/password requests, prize scams, urgent account warnings, payment pressure, suspicious attachments, and investment lures.</p>
+          </details>
+          <details>
+            <summary>Is this tool free?</summary>
+            <p>Yes. The current app is free to use and does not require login.</p>
+          </details>
+          <details>
+            <summary>Are uploaded files safe?</summary>
+            <p>Supported text files are read as text for analysis. Avoid uploading highly sensitive personal, financial, password, or OTP documents.</p>
+          </details>
+          <details>
+            <summary>Why was my message marked risky?</summary>
+            <p>The result panel lists risk drivers and suspicious phrases so you can understand what triggered the score.</p>
+          </details>
+          <details>
+            <summary>Can businesses use this tool?</summary>
+            <p>Businesses can use it for lightweight awareness and triage, but it should not replace a full email security gateway or incident response process.</p>
+          </details>
+          <details>
+            <summary>How can I report incorrect results?</summary>
+            <p>Email feedback with the issue description to security@example.com. Do not include passwords, OTPs, or private banking details.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="content-section contact-section reveal" id="contact" aria-labelledby="contactTitle">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="contactTitle">Feedback and issue reports</h2>
+          <p>Found a wrong result or want to suggest an improvement? Send a short, redacted example and describe what happened.</p>
+        </div>
+        <a class="btn primary" href="mailto:security@example.com?subject=Babu%20Rao%20AI%20Detector%20Feedback">Email feedback</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Babu Rao AI Detector</strong>
+        <p>AI spam detector, phishing message checker, scam detection tool, and SMS scam analyzer.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#disclaimerTitle">Terms</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/" rel="noopener">GitHub</a>
+      </nav>
+      <small>Version 1.1.0 - Last updated May 6, 2026</small>
+    </footer>
+  </div>
+
+  <template id="historyTemplate">
+    <article class="history-card">
+      <div>
+        <span class="history-verdict"></span>
+        <time></time>
+      </div>
+      <p></p>
+      <strong></strong>
+    </article>
+  </template>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"What is Babu Rao AI Detector?","acceptedAnswer":{"@type":"Answer","text":"It is an AI-assisted spam, phishing, and scam message checker for emails, SMS messages, and pasted text."}},
+      {"@type":"Question","name":"Does this site store my messages?","acceptedAnswer":{"@type":"Answer","text":"It stores only redacted scan excerpts in browser local storage for history. There is no user account or advertising tracker."}},
+      {"@type":"Question","name":"How accurate is the detection?","acceptedAnswer":{"@type":"Answer","text":"It is designed to help identify risk, but it is not perfect. False positives and false negatives can happen."}},
+      {"@type":"Question","name":"What scams can it detect?","acceptedAnswer":{"@type":"Answer","text":"It checks for phishing links, OTP or password requests, prize scams, urgent account warnings, payment pressure, suspicious attachments, and investment lures."}},
+      {"@type":"Question","name":"Are uploaded files safe?","acceptedAnswer":{"@type":"Answer","text":"Supported text files are read as text for analysis. Users should avoid uploading highly sensitive personal, financial, password, or OTP documents."}}
+    ]
+  }
+  </script>
+  <script src="app.js" defer></script>
+</body>
+</html>
